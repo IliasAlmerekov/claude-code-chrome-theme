@@ -4,8 +4,10 @@
 
 Chrome themes and a new tab page in Claude Code colors, with a small pixel mascot that lives in the corner.
 
-- `light/` and `dark/`: two Chrome themes that color the frame, tabs and toolbar.
-- `newtab/`: a new tab page with Google search, your shortcuts and an animated scene. The mascot types, waves and naps, and a white cat drops by now and then.
+- `light/` and `dark/`: two Chrome themes that color the frame, tabs and toolbar. Their new tab background is a static picture, since Chrome themes can't animate.
+- `newtab/`: an animated new tab page with Google search and your shortcuts. This is the one in the screenshot: the mascot types, waves and naps, and a white cat drops by now and then.
+
+Use a theme on its own for a still picture, or add `newtab/` on top to bring the scene to life.
 
 Unofficial fan project, not affiliated with Anthropic. Claude and the Claude Code mascot belong to Anthropic.
 
