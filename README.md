@@ -2,14 +2,14 @@
 
 # Cozy Claude
 
+**Cozy Claude Code, not only in your terminal but in your browser too.**
+
 Chrome themes and a new tab page in Claude Code colors, with a small pixel mascot that lives in the corner.
 
 - `light/` and `dark/`: two Chrome themes that color the frame, tabs and toolbar. Their new tab background is a static picture, since Chrome themes can't animate.
 - `newtab/`: an animated new tab page with Google search and your shortcuts. This is the one in the screenshot: the mascot types, waves and naps, and a white cat drops by now and then.
 
 Use a theme on its own for a still picture, or add `newtab/` on top to bring the scene to life.
-
-Unofficial fan project, not affiliated with Anthropic. Claude and the Claude Code mascot belong to Anthropic.
 
 ## Install
 
@@ -52,3 +52,12 @@ The scripts in `tools/` rebuild the theme images and need only Python 3:
 python3 tools/make_icons.py light/icons/claude_coffee_16x16.png light/icons
 python3 tools/draw_ntp.py dark dark/images/ntp.png --cell 14
 ```
+
+## License and credits
+
+Free to copy, change and share. See [LICENSE](LICENSE).
+That covers the code only, not Anthropic's name or mascot.
+
+This is an unofficial, free fan project. It is not affiliated with or endorsed by Anthropic.
+Claude, Claude Code and the Claude Code mascot are trademarks and artwork of Anthropic.
+If Anthropic asks for any of it to be removed, it will be.
