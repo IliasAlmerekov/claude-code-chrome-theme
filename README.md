@@ -54,12 +54,14 @@ After any change, click "Reload" on the extension's card in `chrome://extensions
 | Timing and actions | `newtab/behavior.js` |
 | Search engine, shortcut folder name | `newtab/newtab.html` and `FOLDER_TITLE` in `newtab/newtab.js` |
 
-The scripts in `tools/` rebuild the theme images and need only Python 3:
+The theme icons and new tab pictures are drawn from character maps in `tools/`, one letter per cell. Edit a map, then rebuild (Python 3, nothing to install):
 
 ```sh
-python3 tools/make_icons.py light/icons/claude_coffee_16x16.png light/icons
-python3 tools/draw_ntp.py dark dark/images/ntp.png --cell 14
+python3 tools/draw_icons.py light light/icons
+python3 tools/draw_ntp.py light light/images/ntp.png
 ```
+
+Use `dark` and the `dark/` paths for the dark theme.
 
 ## License and credits
 
