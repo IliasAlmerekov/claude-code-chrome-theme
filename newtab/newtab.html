@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>New Tab</title>
+    <link rel="stylesheet" href="newtab.css">
+    <script type="module" src="newtab.js"></script>
+  </head>
+  <body>
+    <main class="center">
+      <form class="search" action="https://www.google.com/search" method="get" role="search">
+        <span class="search-prompt" aria-hidden="true">&gt;</span>
+        <input class="search-input" type="search" name="q" placeholder="Search Google"
+               aria-label="Search Google" autocomplete="off" autofocus>
+      </form>
+
+      <nav class="shortcuts" id="shortcuts" aria-label="Shortcuts"></nav>
+      <p class="shortcuts-hint" id="shortcuts-hint" hidden>
+        Create a bookmarks folder named "New Tab" and add sites to it. They will show up here.
+      </p>
+    </main>
+
+    <div class="scene" id="scene"></div>
+
+    <button class="mode-toggle" id="mode-toggle" type="button" title="Switch between light and dark"></button>
+  </body>
+</html>

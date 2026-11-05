@@ -1,0 +1,291 @@
+/* Palette. Light matches Cozy Claude Light, dark matches Cozy Claude Dark.
+   Text pairs keep a WCAG contrast of at least 4.5:1. */
+
+:root,
+:root[data-mode="light"] {
+  color-scheme: light;
+  --bg: #F4F3EE;
+  --surface: #FFFFFF;
+  --text: #1F1E1C;
+  --muted: #6B675E;
+  --accent: #C15F3C;
+  --line: #B1ADA1;
+  /* scene cells */
+  --gray: #B1ADA1;
+  --screen: #2B2A27;
+  --mug: #2B2A27;
+  --ink: #1F1E1C;
+  --zzz: #6B675E;
+  --cat: #FFFFFF;
+  --cat-line: #6B675E;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    color-scheme: dark;
+    --bg: #1F1E1C;
+    --surface: #2B2A27;
+    --text: #F4F3EE;
+    --muted: #B1ADA1;
+    --accent: #D97757;
+    --line: #3A3935;
+    --gray: #B1ADA1;
+    --screen: #2B2A27;
+    --mug: #F4F3EE;
+    --ink: #1F1E1C;
+    --zzz: #B1ADA1;
+    --cat: #F4F3EE;
+    --cat-line: transparent;
+  }
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #1F1E1C;
+  --surface: #2B2A27;
+  --text: #F4F3EE;
+  --muted: #B1ADA1;
+  --accent: #D97757;
+  --line: #3A3935;
+  --gray: #B1ADA1;
+  --screen: #2B2A27;
+  --mug: #F4F3EE;
+  --ink: #1F1E1C;
+  --zzz: #B1ADA1;
+  --cat: #F4F3EE;
+  --cat-line: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+}
+
+.center {
+  width: min(720px, 90vw);
+  margin: 0 auto;
+  padding-top: 24vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Search */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+}
+
+.search-prompt {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+/* Shortcuts */
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 6px 12px;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.shortcut:hover,
+.shortcut:focus-visible {
+  background: var(--surface);
+  outline: none;
+}
+
+.shortcut:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.shortcut-badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.shortcut:hover .shortcut-badge {
+  background: var(--bg);
+}
+
+.shortcut-label {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+
+.shortcuts-hint {
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Scene */
+
+.scene {
+  position: fixed;
+  left: 0;
+  bottom: 56px;
+  pointer-events: none;
+}
+
+.scene svg {
+  display: block;
+}
+
+.c-accent { fill: var(--accent); }
+.c-gray { fill: var(--gray); }
+.c-screen { fill: var(--screen); }
+.c-mug { fill: var(--mug); }
+.c-ink { fill: var(--ink); }
+.c-zzz { fill: var(--zzz); }
+.c-cat { fill: var(--cat); }
+.c-cat-line { fill: var(--cat-line); }
+.c-heart { fill: var(--accent); }
+
+/* The scene ignores the pointer except over the mascot and the cat. */
+.hit {
+  fill: transparent;
+  pointer-events: all;
+}
+
+/* Animations move in whole cells: one SVG user unit is one cell.
+   Blinking, typing, waving and the cat run in behavior.js. */
+
+.anim-cursor {
+  animation: cursor 1.1s steps(1, end) infinite;
+}
+
+@keyframes cursor {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.anim-steam {
+  animation: steam 2.4s steps(1, end) infinite;
+}
+
+@keyframes steam {
+  0% { transform: translateY(0); opacity: 1; }
+  33% { transform: translateY(-1px); opacity: 1; }
+  66% { transform: translateY(-2px); opacity: 0.5; }
+}
+
+.anim-zzz {
+  opacity: 0;
+  animation: zzz 4.5s steps(1, end) infinite;
+}
+
+.anim-zzz.z2 { animation-delay: 1.5s; }
+.anim-zzz.z3 { animation-delay: 3s; }
+
+@keyframes zzz {
+  0% { opacity: 0; transform: translateY(1px); }
+  15% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-1px); }
+  80% { opacity: 0.5; transform: translateY(-2px); }
+  95% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-cursor,
+  .anim-steam,
+  .anim-zzz {
+    animation: none;
+  }
+
+  .anim-zzz {
+    opacity: 1;
+  }
+}
+
+/* Heart over the cat, shown on hover */
+
+.heart {
+  opacity: 0;
+}
+
+.heart.show {
+  animation: heart 1.4s steps(1, end) forwards;
+}
+
+@keyframes heart {
+  0% { opacity: 1; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-1px); }
+  80% { opacity: 0.5; transform: translateY(-2px); }
+  100% { opacity: 0; transform: translateY(-2px); }
+}
+
+/* Mode switch */
+
+.mode-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mode-toggle:hover,
+.mode-toggle:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  outline: none;
+}

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Cozy Claude New Tab",
+  "version": "1.0.0",
+  "description": "New tab page in Claude Code colors: animated pixel mascot, search and shortcuts from a bookmarks folder.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["bookmarks", "favicon"]
+}

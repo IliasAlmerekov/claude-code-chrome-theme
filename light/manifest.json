@@ -1,0 +1,113 @@
+{
+  "manifest_version": 3,
+  "name": "Cozy Claude Light",
+  "version": "1.0.0",
+  "description": "Light Chrome theme in Claude Code colors: cream frame, white toolbar, terracotta accents.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "theme": {
+    "images": {
+      "theme_ntp_background": "images/ntp.png"
+    },
+    "colors": {
+      "frame": [
+        244,
+        243,
+        238
+      ],
+      "frame_inactive": [
+        250,
+        249,
+        246
+      ],
+      "background_tab": [
+        244,
+        243,
+        238
+      ],
+      "background_tab_inactive": [
+        250,
+        249,
+        246
+      ],
+      "toolbar": [
+        255,
+        255,
+        255
+      ],
+      "toolbar_text": [
+        31,
+        30,
+        28
+      ],
+      "toolbar_button_icon": [
+        193,
+        95,
+        60
+      ],
+      "tab_text": [
+        31,
+        30,
+        28
+      ],
+      "tab_background_text": [
+        107,
+        103,
+        94
+      ],
+      "tab_background_text_inactive": [
+        107,
+        103,
+        94
+      ],
+      "bookmark_text": [
+        31,
+        30,
+        28
+      ],
+      "omnibox_background": [
+        244,
+        243,
+        238
+      ],
+      "omnibox_text": [
+        31,
+        30,
+        28
+      ],
+      "ntp_background": [
+        244,
+        243,
+        238
+      ],
+      "ntp_text": [
+        31,
+        30,
+        28
+      ],
+      "ntp_link": [
+        169,
+        81,
+        47
+      ],
+      "ntp_header": [
+        193,
+        95,
+        60
+      ],
+      "button_background": [
+        255,
+        255,
+        255
+      ]
+    },
+    "properties": {
+      "ntp_logo_alternate": 0,
+      "ntp_background_alignment": "bottom left",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}
