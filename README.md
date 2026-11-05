@@ -11,6 +11,14 @@ Chrome themes and a new tab page in Claude Code colors, with a small pixel masco
 
 Use a theme on its own for a still picture, or add `newtab/` on top to bring the scene to life.
 
+## Preview
+
+![The mascot types while the white cat walks in, sits and curls up for a nap](docs/demo.gif)
+
+Light mode: the mascot sleeps, and the cat naps next to it.
+
+![Cozy Claude new tab page in light mode](docs/screenshot-light.png)
+
 ## Install
 
 1. Download or clone this repository.

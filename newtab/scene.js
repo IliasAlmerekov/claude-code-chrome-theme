@@ -176,16 +176,30 @@ const CAT_FACING_RIGHT = {
 };
 
 // Adds the outline on the top, left and right. The bottom stays open, so the
-// paws touch the ground in both modes.
+// paws touch the ground in both modes. Small notches in the top edge, such as
+// the gap between the ears, stay empty: filling them would square off the head.
 const outline = (rows) => {
   const height = rows.length + 1;
   const width = rows[0].length + 2;
   const at = (x, y) => rows[y - 1]?.[x - 1] ?? '.';
+  const filled = (x, y) => at(x, y) !== '.';
+  // A notch is a gap of at most two cells between filled cells, with fill below.
+  const inNotch = (x, y) => {
+    if (filled(x, y) || !filled(x, y + 1)) return false;
+    let from = x;
+    let to = x;
+    while (from > 0 && !filled(from - 1, y)) from -= 1;
+    while (to < width && !filled(to + 1, y)) to += 1;
+    return from > 0 && to < width - 1 && to - from < 2;
+  };
   return Array.from({ length: height }, (_, y) =>
     Array.from({ length: width }, (_, x) => {
-      const ch = at(x, y);
-      if (ch !== '.') return ch;
-      const near = [-1, 0, 1].some((dy) => [-1, 0, 1].some((dx) => at(x + dx, y + dy) !== '.'));
+      if (filled(x, y)) return at(x, y);
+      if (inNotch(x, y)) return '.';
+      // Above a notch, only a direct side neighbour earns an outline.
+      const side = filled(x - 1, y) || filled(x + 1, y) || filled(x, y - 1);
+      if (inNotch(x, y + 1) && !side) return '.';
+      const near = [-1, 0, 1].some((dy) => [-1, 0, 1].some((dx) => filled(x + dx, y + dy)));
       return near ? 'L' : '.';
     }).join(''),
   );
